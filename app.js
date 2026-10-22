@@ -123,6 +123,7 @@
   let F = Object.assign(STANDARD(), lsGet(LS_FILTER, {}));
   let vergleich = lsGet("av.vergleich.v1", []).filter((id) => NACH_ID[id]);
   let ansicht = "katalog";
+  const ANSICHTEN = ["katalog", "argumentarium", "baukasten", "vergleich", "merkliste"];
 
   const OPTIONEN = {
     abschluss: ABSCHLUSS_REIHE.filter((a) => P.some((p) => p.abschluss === a)),
@@ -330,6 +331,41 @@
     <p style="font-size:12.5px;color:var(--muted)">Grün markiert: kürzeste Dauer, tiefste Kosten, beste Passung.</p>`;
   }
 
+  function renderArgumentarium() {
+    const A = window.ARGUMENTARIUM;
+    const el = $("#argumentarium");
+    if (!A) { el.innerHTML = '<div class="leer"><b>Argumentarium nicht geladen</b>Die Datei daten/argumentarium.js fehlt.</div>'; return; }
+    const chips = (ids) => `<div class="wb-chips">${ids.filter((i) => NACH_ID[i]).map((i) => `<button data-detail="${i}">${Speicher.istFav(i) ? "★ " : ""}${esc(NACH_ID[i].titel)}</button>`).join("")}</div>`;
+    el.innerHTML = `
+      <div class="arg-intro">
+        <div><div class="eyebrow" style="margin-bottom:6px">Nachhaltigkeit gegenüber Investoren vertreten</div><p>${esc(A.einleitung)}</p></div>
+        <button class="knopf primär" data-esg-filter>Passende Weiterbildungen im Katalog zeigen</button>
+      </div>
+      <div class="arg-raster">
+        ${A.argumente.map((a) => `<article class="arg">
+          <div class="frage">${esc(a.frage)}</div>
+          <h3>${esc(a.titel)}</h3>
+          <p class="kern">${esc(a.kern)}</p>
+          <div class="vorgehen"><b>So gehst du im Projekt vor</b>${esc(a.vorgehen)}</div>
+          <details><summary>Belege (${a.fakten.length})</summary>
+            <ul class="belege">${a.fakten.map((f) => `<li>${esc(f.text)} <a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.quelle)} ↗</a></li>`).join("")}</ul>
+          </details>
+          <div><div class="eyebrow" style="margin-bottom:6px">Weiterbildung dazu</div>${chips(a.weiterbildungen)}</div>
+        </article>`).join("")}
+      </div>
+      <section class="arg-block">
+        <h2>${esc(A.gespraech.titel)}</h2>
+        <div class="tipps">${A.gespraech.tipps.map((t) => `<div class="tipp"><b>${esc(t.titel)}</b><p>${esc(t.text)}</p></div>`).join("")}</div>
+        <div class="eyebrow" style="margin-top:20px">Fragen, die du Investoren stellen kannst</div>
+        <ul class="fragen">${A.gespraech.fragen.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
+      </section>
+      <section class="arg-block">
+        <h2>Lernpfad</h2>
+        <div class="pfad">${A.lernpfad.map((l) => `<div class="stufe"><h3>${esc(l.stufe)}</h3><p>${esc(l.text)}</p>${chips(l.ids)}</div>`).join("")}</div>
+      </section>
+      <p class="fussnote">Stand ${new Date(A.stand + "T00:00:00").toLocaleDateString("de-CH")}. Die Zahlen stammen aus den verlinkten Quellen. Prüfe sie an der Quelle, bevor du sie in einer Präsentation verwendest.</p>`;
+  }
+
   function renderZaehler() {
     $("#zahl-vergleich").textContent = vergleich.length || "";
     $("#zahl-merkliste").textContent = Speicher.daten.favoriten.length || "";
@@ -341,6 +377,7 @@
     if (ansicht === "merkliste") renderMerkliste();
     if (ansicht === "baukasten") renderBaukasten();
     if (ansicht === "vergleich") renderVergleich();
+    if (ansicht === "argumentarium") renderArgumentarium();
     const offen = $("#schublade").dataset.id;
     if (offen && !$("#schublade").hidden) aktualisiereSchubladeKnoepfe(offen);
   }
@@ -348,7 +385,7 @@
   function zeigeAnsicht(a) {
     ansicht = a;
     document.querySelectorAll(".reiter button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.ansicht === a)));
-    ["katalog", "baukasten", "vergleich", "merkliste"].forEach((x) => ($("#ansicht-" + x).hidden = x !== a));
+    ANSICHTEN.forEach((x) => ($("#ansicht-" + x).hidden = x !== a));
     $("#filter").hidden = a !== "katalog";
     $("#haupt").style.gridTemplateColumns = a === "katalog" ? "" : "minmax(0, 1fr)";
     render();
@@ -450,6 +487,11 @@
       if (det) { oeffneDetail(det.dataset.detail); return; }
       const weg = e.target.closest("[data-entfernen]");
       if (weg) { aktion("vergleichen", weg.dataset.entfernen); return; }
+      if (e.target.closest("[data-esg-filter]")) {
+        F = Object.assign(STANDARD(), { thema: ["ESG & Investoren", "Nachhaltigkeit & Energie"], sort: "passung", passungMin: 4 });
+        filterAufbauen(); lsSet(LS_FILTER, F); zeigeAnsicht("katalog"); window.scrollTo(0, 0);
+        return;
+      }
       const tab = e.target.closest(".reiter button");
       if (tab) { zeigeAnsicht(tab.dataset.ansicht); return; }
       if (e.target.id === "d-zu" || e.target.id === "schleier") schliesseDetail();
@@ -505,6 +547,6 @@
   ereignisse();
   zeigeSync();
   const start = (location.hash || "").replace("#", "");
-  zeigeAnsicht(["katalog", "baukasten", "vergleich", "merkliste"].includes(start) ? start : "katalog");
+  zeigeAnsicht(ANSICHTEN.includes(start) ? start : "katalog");
   Speicher.verbinden();
 })();
