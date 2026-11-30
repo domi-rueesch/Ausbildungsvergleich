@@ -7,7 +7,7 @@
  * Angaben ohne Gewähr; Zahlen vor Verwendung in Präsentationen an der Quelle prüfen.
  */
 window.ARGUMENTARIUM = {
-  stand: "2026-10-22",
+  stand: "2026-11-30",
   einleitung: "Investoren entscheiden nach Rendite, Risiko, Werterhalt und dem, was sie ihren eigenen Geldgebern berichten müssen. Moralische Argumente überzeugen in diesem Umfeld selten. Wirksamer ist es, Nachhaltigkeit als Risikomanagement und Werttreiber zu zeigen, mit Zahlen aus dem konkreten Projekt.",
   argumente: [
     {
@@ -18,10 +18,11 @@ window.ARGUMENTARIUM = {
       fakten: [
         { text: "Das Klima- und Innovationsgesetz (KlG) ist seit 1.1.2025 in Kraft und verankert Netto-Null bis 2050, mit Zwischenzielen und Richtwerten u.a. für den Gebäudesektor.", quelle: "BAFU", url: "https://www.bafu.admin.ch/de/netto-null-ziel-2050" },
         { text: "Für Gebäude wird in Fachquellen ein Richtwert von −82 % Emissionen bis 2040 gegenüber 1990 genannt (Betrieb, ohne graue Emissionen). Vor Verwendung im Gesetzestext prüfen.", quelle: "Swiss Climate", url: "https://www.swissclimate.ch/blog/das-schweizer-klima-und-innovationsgesetz-klg" },
-        { text: "Die Kantone haben im August 2025 die MuKEn 2025 verabschiedet. Neu gelten Grenzwerte für graue Energie bei Neubauten, und die Wärme soll erneuerbar erzeugt werden. Die Umsetzung in kantonales Recht läuft schrittweise.", quelle: "EnDK / Energiehub Gebäude", url: "https://energiehub-gebaeude.ch/energiepolitik-der-kantone/muken-2025/" }
+        { text: "Die Kantone haben im August 2025 die MuKEn 2025 verabschiedet. Neu gelten Grenzwerte für graue Energie bei Neubauten, und die Wärme soll erneuerbar erzeugt werden. Die Umsetzung in kantonales Recht läuft schrittweise.", quelle: "EnDK / Energiehub Gebäude", url: "https://energiehub-gebaeude.ch/energiepolitik-der-kantone/muken-2025/" },
+        { text: "Stand Ende 2026: Die Umsetzung dauert Jahre (EnDK-Ziel 2025–2030). Genf hat Grenzwerte für graue Energie als erster Kanton im Baugesetz verankert; in der Zentralschweiz ist die MuKEn 2025 noch in keinem Kanton eingeführt. Im Projekt also immer prüfen, was im jeweiligen Kanton schon gilt.", quelle: "espazium / Energie Zentralschweiz", url: "https://www.espazium.ch/de/aktuelles/graue-energie-grenzwerte-verbindlich-muken" }
       ],
       vorgehen: "Im Vorprojekt zeigen, welche Anforderungen im Kanton bereits gelten und welche bald kommen. Eine Variante auf heutigem Minimum einer zukunftsfähigen Variante gegenüberstellen, inklusive der Nachrüstkosten, die beim Minimum später anfallen.",
-      weiterbildungen: ["enbau-cas-nb", "graue-energie-kurs", "hslu-cas-klimastrat"]
+      weiterbildungen: ["enbau-cas-nb", "graue-energie-kurs", "hslu-cas-klimaneutral"]
     },
     {
       id: "stranded",
@@ -34,7 +35,7 @@ window.ARGUMENTARIUM = {
         { text: "Eine Zürcher Studie ordnet rund 23 % des Preisaufschlags von Minergie-Wohnungen der Zukunftssicherheit gegenüber Regulierung und Markt zu (Stadt Zürich: 33 %).", quelle: "Kempf & Syz 2022, SN Business & Economics", url: "https://link.springer.com/article/10.1007/s43546-022-00346-8" }
       ],
       vorgehen: "Für Bestandsobjekte den CRREM-Pfad oder den Absenkpfad des Investors abfragen und zeigen, ab wann das Gebäude ohne Massnahmen darüber liegt. Dann den Sanierungszeitpunkt so legen, dass er ohnehin fällige Instandsetzungen mitnimmt.",
-      weiterbildungen: ["unibas-cas-sre", "curem-sre", "eth-cas-arc-bestand"]
+      weiterbildungen: ["unibas-cas-sre", "bfh-cas-portfolio", "zhaw-cas-lcm-immo"]
     },
     {
       id: "rendite",
@@ -58,10 +59,11 @@ window.ARGUMENTARIUM = {
         { text: "Die AMAS hat 2022 umweltrelevante Kennzahlen für Immobilienfonds eingeführt (Energieträgermix, Energie- und CO₂-Intensität, Abdeckungsgrad). Seit der Selbstregulierung 2023 sind sie für Mitglieder verbindlich. Die KGAST übernimmt sie für Anlagestiftungen.", quelle: "realestatemove.ch / KGAST", url: "https://realestatemove.ch/2023/09/25/amas-erhoeht-die-umwelttransparenz-anforderungen-fuer-immobilienfonds/" },
         { text: "Der ASIP-ESG-Reporting-Standard für Pensionskassen (2022, revidiert 2025) empfiehlt Immobilienkennzahlen nach REIDA-Methodik.", quelle: "PwC Schweiz", url: "https://www.pwc.ch/de/insights/finanzdienstleistungen/2025-asip-esg-reporting-standard-fuer-pensionskassen.html" },
         { text: "Der REIDA-Benchmark lag 2022 bei rund 13 kg CO₂e pro m² Energiebezugsfläche (Durchschnitt teilnehmender Portfolios). Das ist ein Massstab, an dem sich Investoren messen lassen.", quelle: "immo!nvest", url: "https://www.immo-invest.ch/en/meilenstein-der-transparenz-ueber-treibhausgasemissionen-der-immobilienbranche/" },
-        { text: "Seit 1.1.2024 müssen grosse Publikumsgesellschaften, Banken und Versicherungen nach TCFD über Klimarisiken und Reduktionsziele berichten, inkl. Emissionen der Wertschöpfungskette.", quelle: "Center for Corporate Reporting", url: "https://www.corporate-reporting.com/artikel/klimaberichterstattungab2024?locale=de" }
+        { text: "Der REIDA-Benchmark wächst: 2025 nahmen 90 Portfolios mit rund 240 Mrd. CHF Marktwert teil. Der Report 2026 erscheint am 10.12.2026; danach lohnen sich aktuelle Vergleichswerte.", quelle: "REIDA", url: "https://www.reida.ch/co2-daten" },
+        { text: "Seit 1.1.2024 müssen grosse Publikumsgesellschaften, Banken und Versicherungen nach TCFD über Klimarisiken und Reduktionsziele berichten, inkl. Emissionen der Wertschöpfungskette. Eine geplante Verschärfung (u.a. Netto-Null-Fahrpläne für Finanzinstitute) hat der Bundesrat im Juni 2025 vorerst sistiert; die bestehende Pflicht gilt weiter.", quelle: "admin.ch", url: "https://www.admin.ch/de/newnsb/o-9C-JRLbzdn2YfnJFzh7" }
       ],
       vorgehen: "Fragen, welche Kennzahlen der Investor berichtet und welche Ziele er öffentlich kommuniziert hat (Geschäftsbericht, Nachhaltigkeitsbericht). Dann das Projekt genau in diesen Kennzahlen darstellen: kg CO₂e/m² EBF, Energieträger, Abweichung zum Absenkpfad.",
-      weiterbildungen: ["unibas-cas-sre", "snbs-ce", "zhaw-cas-si"]
+      weiterbildungen: ["unibas-cas-sre", "hslu-cas-gebaeudelabel", "zhaw-cas-si"]
     },
     {
       id: "grau",
@@ -80,12 +82,13 @@ window.ARGUMENTARIUM = {
       id: "foerderung",
       frage: "«Das Budget ist fix.»",
       titel: "Fördergelder senken die Mehrkosten",
-      kern: "Bund und Kantone fördern Dämmung, Heizungsersatz und Fernwärmeanschluss. Seit 2025 kommt das Impulsprogramm dazu. Wer die Förderung früh einplant, verkleinert die Mehrkosten, die er dem Investor erklären muss.",
+      kern: "Bund und Kantone fördern Dämmung, Heizungsersatz und Fernwärmeanschluss. Das Gebäudeprogramm bleibt trotz Sparpaket des Bundes bestehen, aber mit kleinerem Budget; ab 2028 wird es mit dem Impulsprogramm neu aufgestellt. Wer die Förderung früh einplant, verkleinert die Mehrkosten, die er dem Investor erklären muss.",
       fakten: [
         { text: "Das Gebäudeprogramm von Bund und Kantonen fördert u.a. Wärmedämmung, den Ersatz fossiler Heizungen und Fernwärmeanschlüsse. Für viele Beiträge braucht es einen GEAK Plus, und das Gesuch muss vor Baubeginn eingereicht werden.", quelle: "IWB / Kanton Zürich", url: "https://www.iwb.ch/klimadreh/ratgeber/heizung-ersetzen/das-gebaeudeprogramm" },
+        { text: "Entlastungspaket 27: Das Parlament hat das Gebäudeprogramm nicht gestrichen. Ab 2027 stehen höchstens rund 450 Mio. CHF pro Jahr zur Verfügung (davon max. 410 Mio. für das Programm von Bund und Kantonen). 2027 ist ein Übergangsjahr, ab 2028 folgt ein neu gestaltetes Programm zusammen mit dem Impulsprogramm.", quelle: "Minergie / EnDK", url: "https://www.minergie.ch/de/news/news-de/rettung-des-gebaeudeprogramms/" },
         { text: "Die Beitragshöhen sind kantonal verschieden. Das aktuelle Förderprogramm des Kantons nachsehen (z.B. Kanton Zürich 2026).", quelle: "Kanton Zürich", url: "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/umwelt-tiere/energie/energieberatung-und-energiefoerderung/ktzh_foerderprogramm_2026.pdf" }
       ],
-      vorgehen: "Förderbeiträge in jede Kostenschätzung als eigene Zeile aufnehmen. Den GEAK Plus früh veranlassen, damit Fristen nicht verpasst werden.",
+      vorgehen: "Förderbeiträge in jede Kostenschätzung als eigene Zeile aufnehmen. Den GEAK Plus früh veranlassen und Gesuche früh einreichen: Mit kleinerem Budget und der Umstellung 2028 können Bedingungen und Beiträge ändern.",
       weiterbildungen: ["hslu-cas-energieberatung", "geak-experte", "fhnw-cas-ege"]
     }
   ],
@@ -109,7 +112,7 @@ window.ARGUMENTARIUM = {
   },
   lernpfad: [
     { stufe: "Sofort (½ bis 4 Tage)", text: "Fachlich sattelfest werden und die Investorensprache lernen.", ids: ["graue-energie-kurs", "curem-sre", "snbs-ce", "ecobau-lehrgang"] },
-    { stufe: "Vertiefen (CAS, 4–8 Monate)", text: "Ein CAS aus Immobilien- oder Investorensicht kombiniert mit einem CAS zu Veränderung im eigenen Büro.", ids: ["unibas-cas-sre", "enbau-cas-nb", "hslu-cas-klimastrat", "hslu-cas-change"] },
+    { stufe: "Vertiefen (CAS, 4–8 Monate)", text: "Ein CAS aus Immobilien- oder Investorensicht kombiniert mit einem CAS zu Veränderung im eigenen Büro.", ids: ["unibas-cas-sre", "hslu-cas-gebaeudelabel", "enbau-cas-nb", "hslu-cas-klimaneutral", "hslu-cas-change"] },
     { stufe: "Positionieren (MAS, 2–3 Jahre)", text: "Für eine Rolle als Nachhaltigkeitsverantwortliche:r im Büro oder den Wechsel auf die Investorenseite.", ids: ["enbau-mas", "fhnw-mas-nee", "curem-mas"] }
   ]
 };
